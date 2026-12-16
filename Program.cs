@@ -1,5 +1,8 @@
 ﻿bool isRunning = true;
-string genre = "Death Doom Metal";
+
+Album album1 = new Album("Ascension", "Paradise Lost", 2025, "Death Doom Metal");
+Album album2 = new Album("Borderland", "Amorphis", 2025, "Melodic Death Metal");
+Album album3 = new Album("Cyberpunk", "Billy Idol");
 
 while (isRunning)
 {
@@ -16,7 +19,7 @@ while (isRunning)
 
         case "2":
             Console.WriteLine("Show albums selected.");
-            ShowAlbums(genre);
+            ShowAlbums();
             break;
 
         case "3":
@@ -66,16 +69,22 @@ void ShowAbout()
     Console.WriteLine("Developed as a C# learning project.");
 }
 
-void ShowAlbums(string genre)
+void ShowAlbums()
 {
-    if (genre == "Metal" || genre == "Death Doom Metal")
-    {
-        Console.WriteLine("Metal collection");
-    }
-    else
-    {
-        Console.WriteLine("Other collection");
-    }
+    Console.WriteLine(album1.GetDescription());
+    Console.WriteLine(album2.GetDescription());
+    Console.WriteLine(album3.GetDescription());
+
+    Console.WriteLine($"Albums created: {Album.AlbumCount}");
+
+    Console.WriteLine(Album.IsValidReleaseYear(2025));
+    Console.WriteLine(Album.IsValidReleaseYear(1800));
+    Console.WriteLine(Album.IsValidReleaseYear(3000));
+
+    Console.WriteLine(Album.IsValidTitle("Ascension"));
+    Console.WriteLine(Album.IsValidTitle(""));
+    Console.WriteLine(Album.IsValidTitle(null));
+    Console.WriteLine(Album.IsValidTitle("   "));
 }
 
 void AddAlbum()
@@ -83,35 +92,4 @@ void AddAlbum()
     Console.WriteLine("Enter release year: ");
 
     string? input = Console.ReadLine();
-
-    if (int.TryParse(input, out int releaseYear))
-    {
-        Console.WriteLine(ClassifyAlbum(releaseYear));
-    }
-    else
-    {
-        Console.WriteLine("Invalid year!");
-    }
-
-    
-}
-
-string ClassifyAlbum(int releaseYear)
-{
-    if (releaseYear >= 2020)
-    {
-        return "Modern album";
-    }
-    else if (releaseYear >= 2000)
-    {
-        return "Recent album";
-    }
-    else if (releaseYear >= 1990)
-    {
-        return "Classic album";
-    }
-    else
-    {
-        return "Old classic";
-    }
 }
