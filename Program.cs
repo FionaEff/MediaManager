@@ -1,8 +1,10 @@
 ﻿bool isRunning = true;
-
-Album album1 = new Album("Ascension", "Paradise Lost", 2025, "Death Doom Metal");
-Album album2 = new Album("Borderland", "Amorphis", 2025, "Melodic Death Metal");
-Album album3 = new Album("Cyberpunk", "Billy Idol");
+List<Album> albums = new()
+{
+    new Album("Ascension", "Paradise Lost", 2025, "Death Doom Metal"),
+    new Album("Borderland", "Amorphis", 2025, "Melodic Death Metal"),
+    new Album("Cyberpunk", "Billy Idol")
+};
 
 while (isRunning)
 {
@@ -14,16 +16,17 @@ while (isRunning)
     {
         case "1":
             Console.WriteLine("Add album selected.");
-            AddAlbum();
+            AddAlbum(albums);
             break;
 
         case "2":
             Console.WriteLine("Show albums selected.");
-            ShowAlbums();
+            ShowAlbums(albums);
             break;
 
         case "3":
             Console.WriteLine("Search album selected.");
+            SearchAlbum(albums);
             break;
 
         case "4":
@@ -69,27 +72,68 @@ void ShowAbout()
     Console.WriteLine("Developed as a C# learning project.");
 }
 
-void ShowAlbums()
+void ShowAlbums(List<Album> albums)
 {
-    Console.WriteLine(album1.GetDescription());
-    Console.WriteLine(album2.GetDescription());
-    Console.WriteLine(album3.GetDescription());
-
-    Console.WriteLine($"Albums created: {Album.AlbumCount}");
-
-    Console.WriteLine(Album.IsValidReleaseYear(2025));
-    Console.WriteLine(Album.IsValidReleaseYear(1800));
-    Console.WriteLine(Album.IsValidReleaseYear(3000));
-
-    Console.WriteLine(Album.IsValidTitle("Ascension"));
-    Console.WriteLine(Album.IsValidTitle(""));
-    Console.WriteLine(Album.IsValidTitle(null));
-    Console.WriteLine(Album.IsValidTitle("   "));
+    Console.WriteLine($"Albums Collected: {albums.Count}\n");
+    foreach (Album album in albums)
+    {
+        Console.WriteLine(album.GetDescription());
+    }
 }
 
-void AddAlbum()
+void AddAlbum(List<Album> albums)
 {
-    Console.WriteLine("Enter release year: ");
+    Console.WriteLine("Enter album title: ");
+    string? title = Console.ReadLine();
+    if (!Album.IsValidTitle(title))
+    {
+        Console.WriteLine("Invalid album title.");
+        return;
+    }
 
-    string? input = Console.ReadLine();
+    Console.WriteLine("Enter artist name: ");
+    string? artist = Console.ReadLine();
+    if (string.IsNullOrWhiteSpace(artist))
+    {
+        Console.WriteLine("Invalid artist name.");
+        return;
+    }
+
+    Console.WriteLine("Enter release year: ");
+    string? strReleaseYear = Console.ReadLine();
+    if (int.TryParse(strReleaseYear, out int releaseYear) || !Album.IsValidReleaseYear(releaseYear))
+    {
+        Console.WriteLine("Invalid release year.");
+        return;
+    }
+
+    Console.WriteLine("Enter genre: ");
+    string? genre = Console.ReadLine();
+    if (string.IsNullOrWhiteSpace(genre))
+        genre = "Unknown";
+
+    Album newAlbum = new Album(title!, artist, releaseYear, genre);
+    albums.Add(newAlbum);
+    Console.WriteLine("Album successfully added.");
+}
+
+void SearchAlbum(List<Album> albums)
+{
+    Console.WriteLine("Enter album title to search for: ");
+    string? searchTerm = Console.ReadLine();
+    int found = 0;
+
+    foreach (Album album in albums)
+    {
+        if (string.Equals(album.Title, searchTerm, StringComparison.OrdinalIgnoreCase))
+        {
+            Console.WriteLine(album.GetDescription());
+            found++;
+        }
+    }
+
+    if (found == 0)
+        Console.WriteLine("No album found.");
+    else
+        Console.WriteLine($"Albums found: {found}");
 }
